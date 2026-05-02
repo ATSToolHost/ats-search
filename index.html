@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ATS Search">
+<title>ATS Site Search</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #EDEAE4; font-family: 'Outfit', sans-serif; min-height: 100vh; -webkit-text-size-adjust: 100%; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 44px 20px 100px; }
+.eyebrow { font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: #9A8F83; margin-bottom: 10px; }
+h1 { font-family: 'Playfair Display', serif; font-size: 38px; color: #1D1A17; line-height: 1.05; margin-bottom: 10px; }
+.sub { font-size: 13px; font-weight: 300; color: #7A7168; line-height: 1.65; }
+.rule { height: 1px; background: linear-gradient(to right, #C9C1B7, transparent); margin: 26px 0; }
+.controls { display: grid; grid-template-columns: 1fr 155px; gap: 12px; margin-bottom: 10px; align-items: end; }
+.flabel { font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #9A8F83; margin-bottom: 7px; }
+input, select { height: 50px; border: 1.5px solid #CEC6BC; border-radius: 6px; font-family: 'Outfit', sans-serif; font-size: 15px; color: #1D1A17; outline: none; background: #F7F4F0; -webkit-appearance: none; appearance: none; }
+input { padding: 0 16px; width: 100%; }
+input::placeholder { color: #B5AB9E; }
+input:focus, select:focus { border-color: #7A6A55; background: #fff; }
+select { padding: 0 36px 0 14px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239A8F83' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-color: #F7F4F0; width: 100%; }
+.meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; min-height: 28px; }
+.pill { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; background: #E8E3DA; border: 1.5px solid #CEC6BC; border-radius: 4px; font-size: 11px; font-weight: 500; color: #7A6A55; white-space: nowrap; }
+.dot { width: 3px; height: 3px; border-radius: 50%; background: #CEC6BC; flex-shrink: 0; }
+.savebtn { height: 28px; padding: 0 12px; border-radius: 4px; border: 1.5px solid #CEC6BC; background: transparent; font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 500; color: #6A6058; cursor: pointer; }
+.clearbtn { height: 28px; padding: 0 8px; border: none; background: transparent; font-family: 'Outfit', sans-serif; font-size: 11px; color: #B5AB9E; cursor: pointer; }
+.badge { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; font-size: 11px; font-weight: 500; color: #7A6A55; background: #EDE8E0; border: 1.5px solid #CEC6BC; border-radius: 4px; white-space: nowrap; }
+.msg { font-size: 11px; font-weight: 300; color: #9A8F83; }
+.slabel { font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: #9A8F83; margin-bottom: 10px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+a.pbtn { height: 56px; padding: 0 12px; border: 1.5px solid #CEC6BC; border-radius: 6px; background: #F7F4F0; text-align: left; display: flex; flex-direction: column; justify-content: center; gap: 2px; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: background .14s; }
+a.pbtn.off { opacity: .36; pointer-events: none; }
+a.pbtn:active { background: #5C4F3D; border-color: #5C4F3D; }
+a.pbtn:active .pname, a.pbtn:active .pdomain { color: #F7F4F0; }
+.pname { font-size: 12.5px; font-weight: 500; color: #2E2924; line-height: 1; }
+.pdomain { font-size: 9.5px; color: #B5AB9E; font-family: 'Courier New', monospace; }
+.note { margin-top: 22px; padding: 13px 15px; border-left: 2px solid #CEC6BC; }
+.note p { font-size: 12px; color: #8A8077; font-weight: 300; line-height: 1.7; }
+.note strong { font-weight: 500; color: #6A6058; }
+@media (max-width: 480px) { h1 { font-size: 32px; } .controls { grid-template-columns: 1fr; } .grid { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Job Search Utility</div>
+  <h1>ATS Site Search</h1>
+  <p class="sub">Type a keyword and tap any platform to open a Google search. "remote" is always included.</p>
+  <div class="rule"></div>
+  <div class="controls">
+    <div>
+      <div class="flabel">Keyword or phrase</div>
+      <input id="kw" type="text" placeholder="SEO manager, content strategist..." autocorrect="off" autocapitalize="off" spellcheck="false">
+    </div>
+    <div>
+      <div class="flabel">Date range</div>
+      <select id="days">
+        <option value="3">Last 3 days</option>
+        <option value="7">Last 7 days</option>
+        <option value="14">Last 2 weeks</option>
+        <option value="30" selected>Last month</option>
+        <option value="60">Last 2 months</option>
+      </select>
+    </div>
+  </div>
+  <div class="meta">
+    <span class="pill">+ "remote" always included</span>
+    <span class="dot"></span>
+    <button class="savebtn" id="savebtn" style="display:none" onclick="saveDefault()">Save as default</button>
+    <span class="badge" id="badge" style="display:none">★ Default</span>
+    <button class="clearbtn" id="clearbtn" style="display:none" onclick="clearDefault()">Clear</button>
+    <span class="msg" id="msg"></span>
+  </div>
+  <div class="slabel">Platforms — 18 total</div>
+  <div class="grid" id="grid"></div>
+  <div class="note">
+    <p><strong>"remote"</strong> is quoted in every search to force Google to include it. Default keyword saves locally and loads on every visit.</p>
+  </div>
+</div>
+<script>
+var PLATFORMS=[{name:"Greenhouse",domain:"greenhouse.io"},{name:"Lever",domain:"lever.co"},{name:"Ashby",domain:"ashbyhq.com"},{name:"SmartRecruiters",domain:"smartrecruiters.com"},{name:"Workable",domain:"workable.com"},{name:"Jobvite",domain:"jobvite.com"},{name:"Rippling",domain:"rippling.com"},{name:"JazzHR",domain:"applytojob.com"},{name:"Workday",domain:"myworkdayjobs.com"},{name:"iCIMS",domain:"icims.com"},{name:"Taleo",domain:"taleo.net"},{name:"BambooHR",domain:"bamboohr.com"},{name:"Recruitee",domain:"recruitee.com"},{name:"SAP SuccessFactors",domain:"successfactors.com"},{name:"Personio",domain:"personio.com"},{name:"Teamtailor",domain:"teamtailor.com"},{name:"Breezy HR",domain:"breezy.hr"},{name:"Pinpoint",domain:"pinpointhq.com"}];
+var KEY="ats-default-kw";
+var savedDefault="";
+function fmtDate(d){return(d.getMonth()+1)+"/"+d.getDate()+"/"+d.getFullYear();}
+function buildURL(kw,domain,days){var today=new Date(),start=new Date();start.setDate(today.getDate()-days);var q=encodeURIComponent(kw.trim())+"+%22remote%22+site:"+domain;var tbs="cdr:1,cd_min:"+fmtDate(start)+",cd_max:"+fmtDate(today);return"googlechromes://www.google.com/search?q="+q+"&tbs="+tbs;}
+function updateLinks(){var kw=document.getElementById("kw").value.trim();var days=parseInt(document.getElementById("days").value);var ready=kw.length>0;var isDefault=savedDefault&&kw===savedDefault;document.querySelectorAll("a.pbtn").forEach(function(a){if(ready){a.href=buildURL(kw,a.dataset.domain,days);a.classList.remove("off");}else{a.href="#";a.classList.add("off");}});document.getElementById("savebtn").style.display=(ready&&!isDefault)?"inline-flex":"none";document.getElementById("badge").style.display=isDefault?"inline-flex":"none";document.getElementById("clearbtn").style.display=isDefault?"inline-flex":"none";}
+var grid=document.getElementById("grid");
+PLATFORMS.forEach(function(p){var a=document.createElement("a");a.className="pbtn off";a.href="#";a.target="_blank";a.rel="noopener noreferrer";a.dataset.domain=p.domain;a.innerHTML='<span class="pname">'+p.name+'</span><span class="pdomain">'+p.domain+'</span>';grid.appendChild(a);});
+document.getElementById("kw").addEventListener("input",updateLinks);
+document.getElementById("days").addEventListener("change",updateLinks);
+function showMsg(t){var el=document.getElementById("msg");el.textContent=t;setTimeout(function(){el.textContent="";},2000);}
+function saveDefault(){var kw=document.getElementById("kw").value.trim();if(!kw)return;try{localStorage.setItem(KEY,kw);}catch(e){}savedDefault=kw;updateLinks();showMsg("Saved.");}
+function clearDefault(){try{localStorage.removeItem(KEY);}catch(e){}savedDefault="";updateLinks();showMsg("Cleared.");}
+try{var s=localStorage.getItem(KEY);if(s){document.getElementById("kw").value=s;savedDefault=s;updateLinks();}}catch(e){}
+</script>
+</body>
+</html>

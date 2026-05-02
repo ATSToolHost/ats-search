@@ -4,150 +4,98 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>ATS Search</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #0a0a0a;
-      --surface: #111111;
-      --border: #222222;
-      --accent: #c8f135;
-      --accent-dim: #8fab25;
-      --text: #e8e8e8;
-      --text-muted: #555;
-      --input-bg: #161616;
-      --btn-bg: #161616;
-      --btn-hover: #1e1e1e;
-      --font: 'IBM Plex Mono', monospace;
-    }
-
-    html, body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font);
+    body {
+      background: #0a0a0a;
+      color: #e8e8e8;
+      font-family: monospace;
       min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
     }
-
     .container {
       max-width: 480px;
       margin: 0 auto;
       padding: 24px 16px 48px;
     }
-
     header {
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #222;
       padding-bottom: 20px;
       margin-bottom: 24px;
     }
-
     .eyebrow {
       font-size: 10px;
       letter-spacing: 0.2em;
-      color: var(--accent);
+      color: #c8f135;
       text-transform: uppercase;
       margin-bottom: 6px;
     }
-
     h1 {
       font-size: 22px;
       font-weight: 600;
-      letter-spacing: -0.02em;
       line-height: 1.2;
     }
-
-    h1 span {
-      color: var(--accent);
-    }
-
+    h1 span { color: #c8f135; }
     .subtitle {
       font-size: 11px;
-      color: var(--text-muted);
+      color: #555;
       margin-top: 6px;
-      letter-spacing: 0.05em;
     }
-
     .controls {
       display: flex;
       flex-direction: column;
       gap: 12px;
       margin-bottom: 28px;
     }
-
     label {
       font-size: 10px;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: #555;
       display: block;
       margin-bottom: 6px;
     }
-
-    input[type="text"],
-    select {
+    input[type="text"], select {
       width: 100%;
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-family: var(--font);
+      background: #161616;
+      border: 1px solid #222;
+      color: #e8e8e8;
+      font-family: monospace;
       font-size: 15px;
       padding: 13px 14px;
       border-radius: 6px;
       outline: none;
       -webkit-appearance: none;
       appearance: none;
-      transition: border-color 0.15s;
     }
-
-    input[type="text"]:focus,
-    select:focus {
-      border-color: var(--accent);
-    }
-
-    input[type="text"]::placeholder {
-      color: var(--text-muted);
-    }
-
-    .select-wrap {
-      position: relative;
-    }
-
+    input[type="text"]:focus, select:focus { border-color: #c8f135; }
+    input[type="text"]::placeholder { color: #555; }
+    .select-wrap { position: relative; }
     .select-wrap::after {
       content: '▾';
       position: absolute;
       right: 14px;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--accent);
-      font-size: 14px;
+      color: #c8f135;
       pointer-events: none;
     }
-
-    select option {
-      background: var(--input-bg);
-    }
-
     .section-label {
       font-size: 10px;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: #555;
       margin-bottom: 12px;
     }
-
     .grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
-
     .btn {
-      background: var(--btn-bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-family: var(--font);
+      background: #161616;
+      border: 1px solid #222;
+      color: #e8e8e8;
+      font-family: monospace;
       font-size: 12px;
       font-weight: 500;
       padding: 14px 10px;
@@ -155,29 +103,28 @@
       cursor: pointer;
       text-align: left;
       line-height: 1.3;
-      transition: background 0.1s, border-color 0.1s, color 0.1s;
       -webkit-tap-highlight-color: transparent;
       display: flex;
       flex-direction: column;
       gap: 3px;
     }
-
     .btn:active {
       background: #1a2200;
-      border-color: var(--accent);
-      color: var(--accent);
+      border-color: #c8f135;
+      color: #c8f135;
     }
-
-    .btn .domain {
+    .btn-name {
+      display: block;
+      font-size: 12px;
+      color: #e8e8e8;
+    }
+    .btn:active .btn-name { color: #c8f135; }
+    .btn-domain {
+      display: block;
       font-size: 9px;
-      color: var(--text-muted);
-      letter-spacing: 0.05em;
+      color: #555;
     }
-
-    .btn:active .domain {
-      color: var(--accent-dim);
-    }
-
+    .btn:active .btn-domain { color: #8fab25; }
     .error {
       display: none;
       background: #1a0505;
@@ -188,18 +135,13 @@
       border-radius: 6px;
       margin-bottom: 16px;
     }
-
-    .error.show {
-      display: block;
-    }
-
+    .error.show { display: block; }
     footer {
       margin-top: 32px;
       padding-top: 20px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid #222;
       font-size: 10px;
-      color: var(--text-muted);
-      letter-spacing: 0.08em;
+      color: #555;
       text-align: center;
     }
   </style>
@@ -211,7 +153,6 @@
       <h1>ATS <span>Search</span></h1>
       <div class="subtitle">site: search across 18 ATS platforms via Google</div>
     </header>
-
     <div class="controls">
       <div>
         <label for="keyword">Search keyword</label>
@@ -229,35 +170,31 @@
         </div>
       </div>
     </div>
-
     <div class="section-label">Select platform</div>
     <div id="error" class="error">Please enter a search keyword first.</div>
-
     <div class="grid" id="platformGrid"></div>
-
     <footer>requires ATSsearch shortcut installed</footer>
   </div>
-
   <script>
     const platforms = [
-      { name: 'ApplyToJob',      domain: 'applytojob.com' },
-      { name: 'Ashby',           domain: 'ashbyhq.com' },
-      { name: 'BambooHR',        domain: 'bamboohr.com' },
-      { name: 'Breezy',          domain: 'breezy.hr' },
-      { name: 'Greenhouse',      domain: 'greenhouse.io' },
-      { name: 'iCIMS',           domain: 'icims.com' },
-      { name: 'Jobvite',         domain: 'jobvite.com' },
-      { name: 'Lever',           domain: 'lever.co' },
-      { name: 'Workday',         domain: 'myworkdayjobs.com' },
-      { name: 'Personio',        domain: 'personio.com' },
-      { name: 'Pinpoint',        domain: 'pinpointhq.com' },
-      { name: 'Recruitee',       domain: 'recruitee.com' },
-      { name: 'Rippling',        domain: 'rippling.com' },
-      { name: 'SmartRecruiters', domain: 'smartrecruiters.com' },
+      { name: 'ApplyToJob',         domain: 'applytojob.com' },
+      { name: 'Ashby',              domain: 'ashbyhq.com' },
+      { name: 'BambooHR',           domain: 'bamboohr.com' },
+      { name: 'Breezy',             domain: 'breezy.hr' },
+      { name: 'Greenhouse',         domain: 'greenhouse.io' },
+      { name: 'iCIMS',              domain: 'icims.com' },
+      { name: 'Jobvite',            domain: 'jobvite.com' },
+      { name: 'Lever',              domain: 'lever.co' },
+      { name: 'Workday',            domain: 'myworkdayjobs.com' },
+      { name: 'Personio',           domain: 'personio.com' },
+      { name: 'Pinpoint',           domain: 'pinpointhq.com' },
+      { name: 'Recruitee',          domain: 'recruitee.com' },
+      { name: 'Rippling',           domain: 'rippling.com' },
+      { name: 'SmartRecruiters',    domain: 'smartrecruiters.com' },
       { name: 'SAP SuccessFactors', domain: 'successfactors.com' },
-      { name: 'Taleo',           domain: 'taleo.net' },
-      { name: 'Teamtailor',      domain: 'teamtailor.com' },
-      { name: 'Workable',        domain: 'workable.com' },
+      { name: 'Taleo',              domain: 'taleo.net' },
+      { name: 'Teamtailor',         domain: 'teamtailor.com' },
+      { name: 'Workable',           domain: 'workable.com' },
     ];
 
     function getDateRange(days) {
@@ -271,21 +208,17 @@
     function runSearch(domain) {
       const keyword = document.getElementById('keyword').value.trim();
       const errorEl = document.getElementById('error');
-
       if (!keyword) {
         errorEl.classList.add('show');
         document.getElementById('keyword').focus();
         return;
       }
-
       errorEl.classList.remove('show');
-
       const days = document.getElementById('dateRange').value;
       const { min, max } = getDateRange(days);
       const q = `site:${domain} "remote" ${keyword}`;
       const googleUrl = `https://www.google.com/search?q=${encodeURIComponent(q)}&tbs=cdr:1,cd_min:${min},cd_max:${max}`;
       const shortcutUrl = `shortcuts://run-shortcut?name=ATSsearch&input=text&text=${encodeURIComponent(googleUrl)}`;
-
       window.location.href = shortcutUrl;
     }
 
@@ -293,7 +226,14 @@
     platforms.forEach(p => {
       const btn = document.createElement('button');
       btn.className = 'btn';
-      btn.innerHTML = `<span>${p.name}</span><span class="domain">${p.domain}</span>`;
+      const name = document.createElement('span');
+      name.className = 'btn-name';
+      name.textContent = p.name;
+      const domain = document.createElement('span');
+      domain.className = 'btn-domain';
+      domain.textContent = p.domain;
+      btn.appendChild(name);
+      btn.appendChild(domain);
       btn.addEventListener('click', () => runSearch(p.domain));
       grid.appendChild(btn);
     });

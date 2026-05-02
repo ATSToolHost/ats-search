@@ -84,7 +84,7 @@ var PLATFORMS=[{name:"Greenhouse",domain:"greenhouse.io"},{name:"Lever",domain:"
 var KEY="ats-default-kw";
 var savedDefault="";
 function fmtDate(d){return(d.getMonth()+1)+"/"+d.getDate()+"/"+d.getFullYear();}
-function buildURL(kw,domain,days){var today=new Date(),start=new Date();start.setDate(today.getDate()-days);var q=encodeURIComponent(kw.trim())+"+%22remote%22+site:"+domain;var tbs="cdr:1,cd_min:"+fmtDate(start)+",cd_max:"+fmtDate(today);return"googlechromes://www.google.com/search?q="+q+"&tbs="+tbs;}
+function buildURL(kw,domain,days){var today=new Date(),start=new Date();start.setDate(today.getDate()-days);var q=encodeURIComponent(kw.trim())+"+%22remote%22+site:"+domain;var tbs="cdr:1,cd_min:"+fmtDate(start)+",cd_max:"+fmtDate(today);return"https://www.google.com/search?q="+q+"&tbs="+tbs;}
 function updateLinks(){var kw=document.getElementById("kw").value.trim();var days=parseInt(document.getElementById("days").value);var ready=kw.length>0;var isDefault=savedDefault&&kw===savedDefault;document.querySelectorAll("a.pbtn").forEach(function(a){if(ready){a.href=buildURL(kw,a.dataset.domain,days);a.classList.remove("off");}else{a.href="#";a.classList.add("off");}});document.getElementById("savebtn").style.display=(ready&&!isDefault)?"inline-flex":"none";document.getElementById("badge").style.display=isDefault?"inline-flex":"none";document.getElementById("clearbtn").style.display=isDefault?"inline-flex":"none";}
 var grid=document.getElementById("grid");
 PLATFORMS.forEach(function(p){var a=document.createElement("a");a.className="pbtn off";a.href="#";a.target="_blank";a.rel="noopener noreferrer";a.dataset.domain=p.domain;a.innerHTML='<span class="pname">'+p.name+'</span><span class="pdomain">'+p.domain+'</span>';grid.appendChild(a);});

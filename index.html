@@ -38,8 +38,7 @@
   <script>
     const platforms = [
       { name: 'ApplyToJob',         domain: 'applytojob.com' },
-      { name: 'Ashby',              domain: 'ashbyhq.com' },
-      { name: 'BambooHR',           domain: 'bamboohr.com' },
+      { name: 'Ashby',              domain: 'ashbyhq.com' } 
       { name: 'Breezy',             domain: 'breezy.hr' },
       { name: 'Greenhouse',         domain: 'greenhouse.io' },
       { name: 'iCIMS',              domain: 'icims.com' },
@@ -77,6 +76,7 @@
       const days = document.getElementById('dateRange').value;
       const { min, max } = getDateRange(days);
       const q = `site:${domain} "remote" ${keyword}`;
+      const q = `site:${domain} "united states" ${keyword}`;
       const googleUrl = `https://www.google.com/search?q=${encodeURIComponent(q)}&tbs=cdr:1,cd_min:${min},cd_max:${max}`;
       const shortcutUrl = `shortcuts://run-shortcut?name=ATSsearch&input=text&text=${encodeURIComponent(googleUrl)}`;
       window.location.href = shortcutUrl;
